@@ -9,12 +9,15 @@ function App() {
     salary: "",
   });
 
-  const API_URL = "import.meta.env.VITE_API_URL";
+
+  // const API_URL = "https://localhost:5100/employee";
+  //replace the local host with deployed backend render link
+  const API_URL = "https://ems-backend-recf.onrender.com/employees";
 
   // FETCH EMPLOYEES
 
   const getEmployees = async () => {
-    const response = await fetch(`${API_URL}/employees`);
+    const response = await fetch(API_URL);
     const data = await response.json();
     setEmployees(data);
   };
@@ -37,7 +40,7 @@ function App() {
   const addEmployee = async (e) => {
     e.preventDefault();
 
-    const data = await fetch(`${API_URL}/employees`, {
+    await fetch(API_URL, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -46,12 +49,9 @@ function App() {
       body: JSON.stringify(formData),
       // The body contains the actual data being sent.
     });
-    const response=await data.json()
-    console.log(response)
 
     setFormData({
       name: "",
-      
       department: "",
       salary: "",
     });
@@ -62,7 +62,7 @@ function App() {
   // DELETE EMPLOYEE
 
   const deleteEmployee = async (id) => {
-    await fetch(`${API_URL}/employees/${id}`, {
+    await fetch(`${API_URL}/${id}`, {
       method: "DELETE",
     });
 
@@ -108,7 +108,7 @@ function App() {
 
             <p>Department: {employee.department}</p>
 
-            <p>Salary: â‚¹{employee.salary}</p>
+            <p>Salary: ₹{employee.salary}</p>
 
             <button
               className="delete-btn"
@@ -124,3 +124,9 @@ function App() {
 }
 
 export default App;
+
+
+// Edit Employee 
+// Search Employee 
+// Filter by Department 
+// Employee Count 
